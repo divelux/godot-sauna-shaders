@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://demo/fit_aspect.gd" id="1_fit"]
+[ext_resource type="Shader" path="res://demo/sauna_backdrop.gdshader" id="2_bg"]
+[ext_resource type="Shader" path="res://shaders/sauna_steam.gdshader" id="3_steam"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("2_bg")
+shader_parameter/aspect_ratio = 1.7778
+shader_parameter/stove_center = Vector2(0.5, 0.88)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_steam"]
+shader = ExtResource("3_steam")
+shader_parameter/aspect_ratio = 1.7778
+shader_parameter/source_position = Vector2(0.5, 0.77)
+
+[node name="SteamDemo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fit")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Steam" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_steam")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
